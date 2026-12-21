@@ -1,0 +1,156 @@
+------------------------------------------------------------------------------------------
+
+
+COURSE: Advanced AI
+TOPIC: Evolution of AI & Introduction to Transformer Models
+DUE-DATE: 19 Jan 2025
+
+
+INSTRUCTIONS:
+1. Do not modify any tag in this file. Just type your answers in the designated place.
+2. Do not change the file name and/or extension.
+3. Upload this file after answering in the portal.
+
+
+------------------------------------------------------------------------------------------
+
+
+<<< QUESTION 1 >>>
+
+
+What is Turing test? How is it performed? 
+
+
+### WRITE ANSWER BELOW ###
+
+
+Alan Turing proposed the Turing Test to evaluate whether a machine can exhibit behavior that is indistinguishable from that of a human.
+
+The purpose of this test is to determine a machine’s ability to respond in a human-like manner. Based on the responses given by the machine, we can assess its level of artificial intelligence.
+
+Test Execution
+
+The Turing Test involves three participants:
+
+Interrogator
+
+Human Responder
+
+AI System
+
+All three participants are placed in separate rooms and communicate only through a text-based interface or computer system. The interrogator asks the same set of questions to both the human responder and the AI system.
+
+After reviewing the responses, if the interrogator is able to correctly identify which participant is the human and which is the AI, then the machine is considered not intelligent. However, if the interrogator cannot reliably distinguish between the human and the AI based on their responses, the machine is said to have demonstrated intelligent behavior.
+
+
+<<< QUESTION 2 >>>
+
+
+What is an expert system? Explain its characteristics and objectives.
+
+
+### WRITE ANSWER BELOW ###
+
+
+An expert system is a computer-based application designed to simulate the decision-making ability of a human expert. It analyzes a given problem, applies stored knowledge, and provides advice or decisions similar to what a specialist in that field would offer. Expert systems are widely used in areas such as medical diagnosis, engineering, banking, and technical troubleshooting.
+
+Characteristics of an Expert System
+
+An expert system has several key features. It stores expert knowledge in the form of facts and rules, known as the knowledge base. An inference engine is used to apply this knowledge logically and arrive at conclusions. The system is capable of performing at an expert level and providing accurate solutions to complex problems. Another important characteristic is its ability to explain its reasoning, allowing users to understand how and why a particular decision was made. Expert systems are typically domain-specific, meaning they focus on a single area of expertise rather than general problem-solving.
+
+Objectives of an Expert System
+
+The primary objective of an expert system is to capture and preserve human expertise so it can be reused whenever required. It aims to deliver consistent and reliable decisions, unlike humans who may experience fatigue or make mistakes. Expert systems help solve complex problems efficiently and make expert knowledge accessible even in situations where human experts are unavailable. They also reduce the time and cost involved in decision-making and serve as effective learning and training tools by demonstrating the reasoning behind decisions.
+
+
+<<< QUESTION 3 >>>
+
+
+Why do modern generative models sometimes produce hallucinations?
+
+
+### WRITE ANSWER BELOW ###
+
+Generative models sometimes produce hallucinations because, unlike humans, they do not truly understand facts. Instead, they generate responses by predicting words that sound correct and natural, rather than by verifying whether the information is actually true.
+
+One major reason for hallucinations is that the model often tries to provide an answer even when it is unsure. Rather than responding with “I don’t know,” it may generate information that seems believable. In addition, the training data used for these models can be incomplete, outdated, or incorrect, which may cause the model to learn and repeat inaccurate patterns.
+
+Another reason is that generative models cannot verify information in real time. They do not automatically check reliable sources such as books, databases, or the internet before responding. When a question is unclear or too complex, the model may rely on guesses based on similar examples it has encountered during training.
+
+In simple terms, hallucinations occur because generative models are designed to sound fluent and helpful, not to guarantee that every response is completely accurate.
+
+
+<<< QUESTION 4 >>>
+
+
+What are the building blocks of encoder in transformer and what roles do they play? 
+
+
+### WRITE ANSWER BELOW ###
+
+The encoder in a transformer model is made up of several key building blocks that work together to understand the input text.
+
+Embedding
+Each word in the input sentence is first converted into a numerical vector. This allows the model to process words in a form it can understand and work with mathematically.
+
+Self-Attention
+Self-attention allows each word in the sentence to look at all the other words. This helps the model understand how words are related to one another and identify which words are more important in a given context.
+
+Multi-Head Attention
+Instead of performing self-attention in just one way, multi-head attention does it multiple times in parallel. This enables the model to capture different types of relationships between words, such as grammatical structure and meaning.
+
+Feed-Forward Network
+This is a small neural network applied to each word individually. It helps further process and refine the representation of each word to improve the overall understanding of the sentence.
+
+Add and Normalize
+These steps help the model remain stable during training. They ensure that important information is preserved and that learning happens efficiently.
+
+Together, these components form a single encoder block. This block is repeated multiple times in the transformer architecture, with each layer building a deeper and more accurate understanding of the input sentence.
+
+
+<<< QUESTION 5 >>>
+
+
+Explain multi-head attention and its advantages over single-head attention.
+
+
+### WRITE ANSWER BELOW ###
+
+
+Multi-head attention means that the model looks at a sentence in multiple ways at the same time. Instead of focusing on just one perspective, it examines different aspects of the sentence simultaneously.
+
+It is more effective than single-head attention because single-head attention analyzes the sentence in only one way, while multi-head attention can capture several types of information at once. Each attention head focuses on something different—for example, one may concentrate on grammar, another on overall meaning, and another on nearby or related words.
+
+Since the meaning of a word can change depending on the surrounding words, multi-head attention helps the model understand these variations more accurately. It is especially useful for long sentences, as it can identify and connect relationships between words that are far apart.
+
+In the end, the outputs from all the attention heads are combined. This results in a clearer, richer, and more complete understanding of the sentence.
+
+
+<<< QUESTION 6 >>>
+
+
+What is self-attention? Explain how does it work using Query, Key, and Value. 
+
+
+### WRITE ANSWER BELOW ###
+
+Self-attention helps a model understand how words in a sentence are related to each other and which words are more important in a given context. In this process, each word looks at all the other words in the sentence and decides which ones it should pay more attention to.
+
+Query, Key, and Value
+
+Self-attention works using three main components:
+
+Query: represents what a word is looking for
+
+Key: represents what information a word can offer
+
+Value: represents the actual information carried by the word
+
+How It Works
+
+Each word uses its Query to compare with the Keys of all the other words in the sentence. Words with a stronger match receive more attention. The model then gathers the Values of these important words and uses them to build a better understanding of the word’s meaning in that context.
+
+Example
+
+Consider the sentence: “I love ice cream.”
+When processing this sentence, the word “love” looks at all the other words but focuses more on “ice cream.” This helps the model understand what is being loved, making the sentence meaning clearer.
