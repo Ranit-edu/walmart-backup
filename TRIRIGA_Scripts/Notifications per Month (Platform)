@@ -1,0 +1,5 @@
+SELECT to_char(s.updated_date,'YYYYMMDD') notif_date, COUNT(*)
+FROM t_notification n, ibs_spec s
+WHERE s.spec_id = n.spec_id
+GROUP BY to_char(s.updated_date,'YYYYMMDD')
+ORDER BY COUNT(*) desc
