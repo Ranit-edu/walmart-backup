@@ -1,0 +1,16 @@
+select 
+CASE rep_type
+WHEN 0 THEN 'Report'
+WHEN 1 THEN 'Query'
+WHEN 3 THEN 'Summary'
+WHEN 4 THEN 'Graph'
+WHEN 5 THEN 'Crystal'
+WHEN 6 THEN 'Reserve'
+WHEN 7 THEN 'Hierarchical Grid'
+WHEN 8 THEN 'Metric'
+ELSE 'Type ' || rep_type
+END AS REPORT_TYPE, 
+count(rep_type) as COUNT
+from rep_template_hdr
+group by rep_type
+order by count(rep_type) desc
