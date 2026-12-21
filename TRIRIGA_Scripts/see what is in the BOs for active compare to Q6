@@ -1,0 +1,7 @@
+SELECT st1.name bo_name,sa.ass_type,st2.name ass_bo_name, COUNT(1) ass_cnt 
+FROM ibs_spec_assignments sa 
+LEFT OUTER JOIN ibs_spec_type st1 ON st1.spec_template_id = sa.spec_template_id 
+LEFT OUTER JOIN ibs_spec_type st2 ON st2.spec_template_id = sa.ass_spec_template_id 
+GROUP BY st1.name, sa.ass_type, st2.name 
+HAVING COUNT(1) > 10000
+ORDER BY COUNT(1) DESC
