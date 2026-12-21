@@ -1,0 +1,21 @@
+SELECT t1.rep_template_id, t2.rep_name, t7.module_name
+  FROM rep_assoc_filter t1,
+       rep_template_hdr t2,
+       rep_assoc_filter t3,
+       rep_template_hdr t4,
+       rep_assoc_filter t5,
+       rep_template_hdr t6,
+       ibs_module t7
+ WHERE t1.reverse_assoc_falg = 1
+   AND t1.filter_type = 1
+   AND t1.rep_template_id = t2.rep_template_id
+   AND t3.reverse_assoc_falg = 1
+   AND t3.filter_type = 1
+   AND t3.rep_template_id = t4.rep_template_id
+   AND t4.rep_name = t1.so_name
+   AND t5.reverse_assoc_falg = 1
+   AND t5.filter_type = 1
+   AND t5.rep_template_id = t6.rep_template_id
+   AND t6.rep_name = t3.so_name
+   AND t7.module_id = t2.class_type_id
+ORDER BY rep_name
