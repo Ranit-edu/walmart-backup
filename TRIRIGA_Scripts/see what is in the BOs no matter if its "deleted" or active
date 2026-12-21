@@ -1,0 +1,3 @@
+select type_name, count(1) from ibs_spec s
+where object_id > 0
+group by type_name order by count(1) desc
