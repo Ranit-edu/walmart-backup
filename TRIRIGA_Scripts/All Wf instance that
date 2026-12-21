@@ -1,0 +1,5 @@
+select to_char(updated_date,'YYYYMMDD') wf_date, count(*) 
+from WF_TEMPLATE
+where TEMPLATE_FLAG = 0 and STATUS_ID = 40
+group by to_char(updated_date,'YYYYMMDD')
+order by count(*) desc
