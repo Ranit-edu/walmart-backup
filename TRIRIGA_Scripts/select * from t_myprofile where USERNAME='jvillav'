@@ -1,0 +1,5 @@
+SELECT agent_type, agent_id, startup_id, state, host_name, host_addr,
+  TO_CHAR(first_update, 'YYYY-MM-DD HH24:MI') first_update, 
+  TO_CHAR(last_touch, 'YYYY-MM-DD HH24:MI') last_touch
+FROM agent_registry
+ORDER BY agent_type
