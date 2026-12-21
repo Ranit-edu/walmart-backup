@@ -1,0 +1,2 @@
+SELECT COUNT(1) FROM ibs_spec
+WHERE object_id <1 AND object_state IS NULL --AND system_state = 3
