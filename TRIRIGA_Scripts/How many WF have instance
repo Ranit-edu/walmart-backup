@@ -1,0 +1,5 @@
+SELECT instance_data_flag, COUNT(1) 
+FROM WF_LOOKUP
+GROUP BY instance_data_flag
+ORDER by instance_data_flag, count(1) 
+--WHERE instance_data_flag=1
