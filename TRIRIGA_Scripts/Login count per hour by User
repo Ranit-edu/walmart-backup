@@ -1,0 +1,6 @@
+SELECT   s.spec_name, to_char(sh.start_time,'YYYYMMDD') as LAST_LOGIN, count(sh.start_time)
+    FROM ibs_spec s, session_history sh
+   WHERE s.spec_id = sh.user_id
+   AND sh.start_time > getDate()-365
+GROUP BY  to_char(sh.start_time,'YYYYMMDD'), s.spec_name
+ORDER BY count(sh.start_time) desc
