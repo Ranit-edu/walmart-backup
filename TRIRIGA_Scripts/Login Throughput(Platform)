@@ -1,0 +1,5 @@
+SELECT to_char(start_time,'YYYYMMDD') login_day,
+	COUNT(start_time) LOGIN_CNT, COUNT(DISTINCT user_id) unique_cnt 
+    FROM session_history sh 
+GROUP BY to_char(start_time,'YYYYMMDD')
+ORDER BY LOGIN_CNT DESC
