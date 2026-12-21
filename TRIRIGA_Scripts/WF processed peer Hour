@@ -1,0 +1,5 @@
+select to_char(completed_date,'YYYYMMDD HH24'), count(1) wf_cnt
+from wf_event_history
+where completed_date >= getdate()-14
+group by to_char(completed_date,'YYYYMMDD HH24')
+order by wf_cnt desc
