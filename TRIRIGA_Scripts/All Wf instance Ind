@@ -1,0 +1,10 @@
+SELECT
+	to_char(end_date,'YYYYMMDD') completed, 
+	source_wf_template_id || '.' || source_wf_template_version  wf_template,
+	wf_name, status_id, 
+	case WF_TYPE when 0 then 'SYNC' when 2 then 'SYNC' when 4 then 'ASYNC' END as wftype,
+	instance_data_flag
+FROM WF_TEMPLATE
+WHERE TEMPLATE_FLAG = 0
+and status_id = 1
+ORDER BY completed
