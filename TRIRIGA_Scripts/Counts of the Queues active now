@@ -1,0 +1,14 @@
+select a.cnt, wf.wf_name, wf.SOURCE_WF_TEMPLATE_ID,wf.SOURCE_WF_TEMPLATE_VERSION, t.task_id, t.TASK_LABEL, t.TASK_TYPE, n.NAME
+from
+(
+select task_id, wf_template_id, COUNT(1) cnt
+from TASK_RESULT_LIST trl
+group by TASK_ID, WF_TEMPLATE_ID
+) a,
+wf_template wf, TASK t, WF_TASK_NAME n
+where a.WF_TEMPLATE_ID = wf.wf_template_id
+and t.task_id = a.TASK_ID and t.WF_TEMPLATE_ID = wf.SOURCE_WF_TEMPLATE_ID and t.VERSION = wf.SOURCE_WF_TEMPLATE_VERSION
+and t.TASK_TYPE = n.TASK_TYPE
+and t.TASK_TYPE in (29,22)
+and a.cnt >= 1000
+order by 1 desc
