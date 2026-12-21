@@ -1,0 +1,8 @@
+SELECT 'WF QUEUE' queue_name, to_char(getDate(),'YYYYMMDD')  capture_time, COUNT(*) queue_cnt FROM wf_event 
+UNION ALL 
+SELECT 'EF QUEUE', to_char(getDate(),'YYYYMMDD'), COUNT(*) FROM ext_formula_queue 
+UNION ALL 
+SELECT 'PUBLISH_QUEUE',to_char(getDate(),'YYYYMMDD'), COUNT(*) FROM objects_publish_queue 
+UNION ALL 
+SELECT 'RAS QUEUE', to_char(getDate(),'YYYYMMDD'), COUNT(*) FROM crystal_request_queue 
+ORDER BY 3 DESC,1
