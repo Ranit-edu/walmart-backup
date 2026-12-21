@@ -1,0 +1,5 @@
+select to_char(completed_date,'YYYY-MM-DD')  as process_time, count(1) wf_cnt
+from wf_event_history
+where completed_date >= getdate()-10
+group by   to_char(completed_date,'YYYY-MM-DD')  
+order by   to_char(completed_date,'YYYY-MM-DD') desc 
