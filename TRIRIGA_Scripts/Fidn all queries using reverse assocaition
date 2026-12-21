@@ -1,0 +1,5 @@
+SELECT t1.rep_name, t1.rep_template_id, t2.module_name
+FROM rep_template_hdr t1, ibs_module t2
+WHERE t1.rep_template_id IN (SELECT rep_template_id FROM rep_assoc_filter WHERE reverse_assoc_falg=1)
+AND t2.module_id = t1.class_type_id
+ORDER BY t1.rep_name
