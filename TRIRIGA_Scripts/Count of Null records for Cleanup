@@ -1,0 +1,6 @@
+SELECT COUNT(1) spec_cnt, st.name bo_name
+FROM ibs_spec s, ibs_spec_type st
+WHERE st.spec_template_id = s.spec_template_id AND
+    object_id < 1 AND object_state IS NULL -- AND system_state = 3
+GROUP BY st.name
+ORDER BY COUNT(1) DESC, st.name
