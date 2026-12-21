@@ -1,0 +1,2 @@
+select type_name, count(1) from ibs_spec s
+group by type_name order by count(1) desc
