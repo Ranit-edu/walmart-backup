@@ -1,0 +1,2 @@
+
+select spec_name, updated_by,updated_date from ibs_spec where spec_id in(select spec_id from t_tripeople where triusernametx in ('qq8qb10','d571no7','ws3hg82','f5g7hq3','48sl1tj','cn7wf1z','ss61zw6','14ea33l','px3ik62','7ec1qj2'))
