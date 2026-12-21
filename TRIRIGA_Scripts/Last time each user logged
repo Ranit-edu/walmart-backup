@@ -1,0 +1,5 @@
+SELECT   s.spec_name, to_char(MAX(sh.start_time),'YYYYMMDD') LAST_LOGIN
+    FROM ibs_spec s, session_history sh
+   WHERE s.spec_id = sh.user_id
+GROUP BY s.spec_name
+ORDER BY LAST_LOGIN DESC
