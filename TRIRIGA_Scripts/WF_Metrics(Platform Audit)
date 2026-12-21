@@ -1,0 +1,15 @@
+SELECT comp_day, 
+    MAX(wf_cnt) day_wf_max_permin,
+    AVG(wf_cnt) day_wf_avg_permin,
+    COUNT(wf_cnt) day_wf_cnt_min,
+    SUM(wf_cnt) day_wf_sum_permin
+FROM
+ (
+  SELECT to_char(completed_date,'YYYYMMDD') comp_day,
+       to_char(completed_date,'HH24') comp_time, 
+      count(1) wf_cnt 
+  FROM wf_event_history 
+  GROUP BY to_char(completed_date,'YYYYMMDD') , to_char(completed_date,'HH24') 
+ ) 
+GROUP BY comp_day
+ORDER BY comp_day
