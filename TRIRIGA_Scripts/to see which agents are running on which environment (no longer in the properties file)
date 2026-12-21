@@ -1,0 +1,7 @@
+SELECT myp.trinametx, asu.USER_ID, asu.START_TIME, asu.LOGIN_TRIES,
+   asu.STATUS, asu.CREATE_DATE, asu.UPDATED_DATE, asu.IP_ADDRESS,
+   asu.BUSINESS_CONNECT_USER
+FROM active_session_user asu
+   LEFT OUTER JOIN t_myprofile myp ON myp.spec_id = asu.user_id
+--WHERE updated_date > (getdate() - 1)
+ORDER BY start_time
