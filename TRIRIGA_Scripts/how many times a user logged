@@ -1,0 +1,1 @@
+SELECT tristatuscl, triidtx, cstdocumentumurl, TRIMODIFIEDBYTX FROM t_triworktask WHERE triidtx IN ('1200144749')
