@@ -1,0 +1,3 @@
+SELECT agent_type, startup_id, host_name, config
+FROM agent_startup
+ORDER BY agent_type
