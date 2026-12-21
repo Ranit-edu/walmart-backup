@@ -1,0 +1,5 @@
+SELECT COUNT(1) REC_CNT, to_char(created_date,'YYYYMMDD') created_day, type_name 
+FROM ibs_spec 
+-- WHERE  created_date > '2011-06-01'
+GROUP BY to_char(created_date,'YYYYMMDD'),type_name
+ORDER BY rec_cnt DESC, created_day DESC, type_name
